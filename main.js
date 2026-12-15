@@ -226,24 +226,29 @@ Xbox Controller Server Running!
 2. Open http://<YOUR_PC_IP>:${PORT} on your phone.
 -----------------------------------
 `);
-    const { networkInterfaces } = require('os');
-       const urls = [];
-    for (const name of Object.keys(networkInterfaces())) {
-        for (const net of networkInterfaces()[name]) {
-            if (net.family === 'IPv4' && !net.internal) {
-                urls.push(`http://${net.address}:${PORT}`);
-            }
+ 
+
+      const { networkInterfaces } = require('os');
+const interfaces = networkInterfaces();
+const urls = [];
+
+for (const name of Object.keys(interfaces)) {
+    // Only Wi-Fi and Ethernet adapters
+    if (!/^(wi-?fi|wireless|ethernet)/i.test(name)) continue;
+
+    for (const net of interfaces[name] || []) {
+        if (net.family === 'IPv4' && !net.internal) {
+            urls.push(`http://${net.address}:${PORT}`);
         }
     }
+}
 
-    // Prefer a normal home/office LAN address over VPN or virtual adapters
-    const isLan = (u) => /\/\/(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(u);
-    const best = urls.find(isLan) || urls[0];
+const best = urls[0];
 
-    urls.forEach(u => console.log(`Local: ${u}`));
+urls.forEach(u => console.log(`Local: ${u}`));
 
-    if (best) {
-        console.log(`\nScan this with your phone camera (${best}):\n`);
-        qrcode.generate(best, { small: true });
-    }
+if (best) {
+    console.log(`\nScan this with your phone camera (${best}):\n`);
+    qrcode.generate(best, { small: true });
+}
 });

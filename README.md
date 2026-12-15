@@ -4,6 +4,7 @@ A lightweight, browser-based virtual Xbox 360 controller server that allows up t
 
 The server receives controller inputs from connected devices through WebSockets and translates them into virtual Xbox 360 controller inputs using ViGEmBus.
 
+**ANY ISSUES OR BUGS PLEASE OPEN AN ISSUE OR IF YOU GOT A FEATURE REQUEST**
 ## Features
 
 - **Multi-Controller Support**

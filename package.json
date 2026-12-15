@@ -1,0 +1,25 @@
+{
+  "name": "controller",
+  "version": "1.0.0",
+  "bin": "main.js",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js",
+    "build": "yao-pkg . --targets node20-win-x64 --output dist/Controller.exe"
+  },
+  "pkg": {
+    "assets": [
+      "public/**/*",
+      "node_modules/vigemclient/build/Release/vigemclient.node"
+    ]
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode-terminal": "^0.12.0",
+    "vigemclient": "^1.5.3",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.26.3"
+  }
+}
